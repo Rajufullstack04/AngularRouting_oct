@@ -1,14 +1,50 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { RouterModule,Routes } from '@angular/router';
+
 
 import { AppComponent } from './app.component';
+import { HomeComponent } from './home/home.component';
+import { AboutusComponent } from './aboutus/aboutus.component';
+import { LoginComponent } from './login/login.component';
+import { NotfoundComponent } from './notfound/notfound.component';
+
+
+const routes:Routes =[
+   {
+    path:'',
+    redirectTo : 'home',
+    pathMatch : 'full'
+  },
+  {
+    path:'home',
+    component : HomeComponent,
+  },
+   {
+    path:'aboutus',
+    component : AboutusComponent,
+  },
+   {
+    path:'login',
+    component : LoginComponent,
+  },
+   {
+    path:'**',
+    component : NotfoundComponent,
+  }
+];
+
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    HomeComponent,
+    AboutusComponent,
+    LoginComponent,
+    NotfoundComponent
   ],
   imports: [
-    BrowserModule
+    BrowserModule,RouterModule.forRoot(routes)
   ],
   providers: [],
   bootstrap: [AppComponent]
