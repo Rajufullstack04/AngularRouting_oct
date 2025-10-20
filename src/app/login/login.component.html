@@ -1,1 +1,28 @@
-<h1>This is login page</h1>
+<div class="containner" >
+    <div class="col-12" >
+        <h1>Login page</h1>
+        <table class="table table-bordered mb-4" >
+            <thead>
+                <tr>
+                    <th>ID</th>
+                   <th>Name</th>
+                    <th>Location</th>
+                </tr>
+            </thead>
+        <tbody>
+            <tr *ngFor="let login of Logins">
+                <!-- <td>{{login.loginId}} </td> -->
+         <td> 
+            <!-- <a [routerLink]="['/Login-list',login.loginId]">{{login.loginId}}</a> -->
+         <a class="btn btn-primary" (click)="evntNaigation(login.loginId)">{{login.loginId}}</a>
+
+        </td>
+
+                <td>{{login.loginName}} </td>
+                <td>{{login.loginlocation}} </td>
+
+            </tr>
+        </tbody>
+        </table>
+    </div>
+</div>

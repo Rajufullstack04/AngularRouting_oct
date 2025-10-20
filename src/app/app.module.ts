@@ -8,6 +8,7 @@ import { HomeComponent } from './home/home.component';
 import { AboutusComponent } from './aboutus/aboutus.component';
 import { LoginComponent } from './login/login.component';
 import { NotfoundComponent } from './notfound/notfound.component';
+import { LoginListComponent } from './login/login-list/login-list.component';
 
 
 const routes:Routes =[
@@ -28,6 +29,10 @@ const routes:Routes =[
     path:'login',
     component : LoginComponent,
   },
+  {
+    path:'Login-list/:loginId',
+    component : LoginListComponent,
+  },
    {
     path:'**',
     component : NotfoundComponent,
@@ -41,7 +46,8 @@ const routes:Routes =[
     HomeComponent,
     AboutusComponent,
     LoginComponent,
-    NotfoundComponent
+    NotfoundComponent,
+    LoginListComponent
   ],
   imports: [
     BrowserModule,RouterModule.forRoot(routes)
