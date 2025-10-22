@@ -13,9 +13,36 @@
             <tr *ngFor="let login of Logins">
                 <!-- <td>{{login.loginId}} </td> -->
          <td> 
+            <!------handal  based on the params---------->
             <!-- <a [routerLink]="['/Login-list',login.loginId]">{{login.loginId}}</a> -->
-         <a class="btn btn-primary" (click)="evntNaigation(login.loginId)">{{login.loginId}}</a>
+         
+            <a class="btn btn-primary" 
+         (click)="evntNaigation(login.loginId)">
+         {{login.loginId}}</a>
 
+            <!------handal based on the quary params-------------->
+
+          <!-- <a [routerLink]="['/Login-list']" 
+          [queryParams]="{'ID':login.loginId}">
+          {{login.loginId}}</a> -->
+
+<!-- 
+          <a class="btn btn-primary" 
+         (click)="evntNaigation(login.loginId)"> 
+         {{login.loginId}}</a>  -->
+
+         <!----------- handal  based on the Fragment-------------------------------  -->
+
+         <!-- <a [routerLink]="['/Login-list']" 
+          fragment="{{login.loginId}}">
+          {{login.loginId}}</a>  
+  -->
+         <!-- <a class="btn btn-primary" 
+         (click)="evntNaigation(login.loginId)">
+         {{login.loginId}}</a>   -->
+
+
+          
         </td>
 
                 <td>{{login.loginName}} </td>

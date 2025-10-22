@@ -9,6 +9,7 @@ import { AboutusComponent } from './aboutus/aboutus.component';
 import { LoginComponent } from './login/login.component';
 import { NotfoundComponent } from './notfound/notfound.component';
 import { LoginListComponent } from './login/login-list/login-list.component';
+import { authGuard } from './auth.guard';
 
 
 const routes:Routes =[
@@ -29,10 +30,22 @@ const routes:Routes =[
     path:'login',
     component : LoginComponent,
   },
+  // handal  based on the params ----------------------------------
   {
-    path:'Login-list/:loginId',
+    path:'Login-list/:loginId',   
     component : LoginListComponent,
+    
+    canActivate:[authGuard]
   },
+  // handal  based on the quearyparams ------- handal  based on the fragment also-------------
+  // {
+  //   path:'Login-list',      
+  //   component : LoginListComponent,
+
+  
+  // },
+
+
    {
     path:'**',
     component : NotfoundComponent,

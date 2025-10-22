@@ -17,22 +17,47 @@ export class LoginListComponent implements OnInit {
  LoginInfo:any;
   ngOnInit(): void {
     this.ARouter.params.subscribe((result)=>{
-      console.log("From Login-list",result);
+      console.log("From Params",result);
 
       this.LoginInfo = result;
 
 
       let Loginlist=this.loginservices.getloginlist();
+      // setTimeout(() =>{
       this.selectedID=Loginlist.filter((Custmer)=>{
         return Custmer.loginId == Number(result['loginId']);
 
-      })
-
-
-
-
+      });
+      // },1000);
 
     })
+    // this.ARouter.queryParams.subscribe((result)=>{
+    //   console.log("From QueryParams",result);
+
+    //   this.LoginInfo = result;
+
+
+    //   let Loginlist=this.loginservices.getloginlist();
+    //   this.selectedID=Loginlist.filter((Custmer)=>{
+    //     return Custmer.loginId == Number(result['ID']);
+    //   })
+    // })
+    //  this.ARouter.fragment.subscribe((result)=>{
+    //   console.log("From fragment",result);
+
+    //   this.LoginInfo = result;
+
+
+    //   let Loginlist=this.loginservices.getloginlist();
+    //   this.selectedID=Loginlist.filter((Custmer)=>{
+    //     return Custmer.loginId == Number(result) ;
+    //   });
+    // })
+    
+    
+
+
   }
 
+  
 }
